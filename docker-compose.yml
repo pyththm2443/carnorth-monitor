@@ -1,0 +1,23 @@
+services:
+  carnorth-monitor:
+    build: .
+    container_name: carnorth-monitor
+    restart: unless-stopped
+    mem_limit: 256m
+    cpus: 0.5
+    env_file:
+      - .env
+    environment:
+      - TZ=Asia/Hong_Kong
+      - PYTHONUTF8=1
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./config.json:/app/config.json:ro
+      - ./data:/app/data
+      - ./logs:/app/logs
+    command: ["python", "-X", "utf8", "-u", "carnorth_monitor.py", "--watch", "--engine", "http", "--state", "/app/data/state.json"]
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"

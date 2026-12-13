@@ -1,0 +1,74 @@
+{
+  "engine": "http",
+  "check_interval_seconds": 300,
+  "jitter_seconds": 45,
+  "max_backoff_seconds": 1800,
+  "http_timeout_seconds": 20,
+  "headless": true,
+  "browser_channel": "chrome",
+  "page_timeout_ms": 25000,
+  "booked_dates": [],
+  "targets": [
+    {
+      "date": "2026-12-25",
+      "day_priority": 1,
+      "deadline_hkt": "2026-12-24T12:00:00+08:00",
+      "periods": [
+        "06:00 - 11:59",
+        "12:00 - 17:59",
+        "00:00 - 05:59"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "day_priority": 2,
+      "deadline_hkt": "2026-12-23T12:00:00+08:00",
+      "periods": [
+        "18:00 - 23:59",
+        "12:00 - 17:59"
+      ]
+    }
+  ],
+  "reporting": {
+    "heartbeat_interval_hours": 3,
+    "quiet_start_hour_hkt": 23,
+    "quiet_end_hour_hkt": 7,
+    "overnight_summary_time_hkt": "07:05",
+    "repeat_available_alert_minutes": 5,
+    "failure_alert_threshold": 3
+  },
+  "alerts": {
+    "telegram": {
+      "enabled": true,
+      "bot_token": "",
+      "chat_id": ""
+    },
+    "windows_sound": {
+      "enabled": true,
+      "beeps_on_available": 10
+    },
+    "open_chrome_incognito_on_available": {
+      "enabled": false,
+      "chrome_path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+    },
+    "pushover": {
+      "enabled": false,
+      "app_token": "",
+      "user_key": "",
+      "emergency_retry_seconds": 30,
+      "emergency_expire_seconds": 600,
+      "emergency_sound": "persistent"
+    },
+    "whatsapp_callmebot": {
+      "enabled": false,
+      "phone": "",
+      "apikey": ""
+    },
+    "webhook": {
+      "enabled": false,
+      "url": "",
+      "headers": {}
+    },
+    "healthchecks_ping_url": ""
+  }
+}
