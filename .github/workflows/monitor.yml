@@ -1,10 +1,10 @@
 name: CarNorth 5-Min Quota Monitor
 
 on:
-  workflow_dispatch:
   schedule:
-    # Low-frequency fallback only; primary 5-min trigger comes from external cron-job.org workflow_dispatch
-    - cron: "23 */3 * * *"
+    # Trigger every 20 minutes; concurrency queues the next run seamlessly behind the active 50-min batch
+    - cron: "*/20 * * * *"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -16,7 +16,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 62
     env:
       TZ: Asia/Hong_Kong
       PYTHONUTF8: "1"
@@ -40,8 +40,8 @@ jobs:
       - name: Install lightweight HTTP dependencies
         run: pip install --no-cache-dir -r requirements-http.txt
 
-      - name: Run CarNorth read-only quota check (HTTP engine)
-        run: python carnorth_monitor.py --once --engine http --heartbeat --state state/state.json
+      - name: Run CarNorth 50-min relay monitor (checks every ~5 min, HTTP engine)
+        run: python carnorth_monitor.py --watch --engine http --max-minutes 50 --state state/state.json
 
       - name: Persist state.json back to repo
         if: always()

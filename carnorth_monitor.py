@@ -1160,6 +1160,7 @@ def main() -> int:
     parser.add_argument("--engine", choices=["http", "browser"], default=None, help="查詢引擎：http（預設，免瀏覽器）或 browser（Playwright）")
     parser.add_argument("--once", action="store_true", help="只執行一次即時檢查並退出")
     parser.add_argument("--watch", action="store_true", help="持續定時監察模式（未指定 --once 時為預設）")
+    parser.add_argument("--max-minutes", type=float, default=None, help="最長連續運行分鐘數（用於 GitHub Actions 接力模式，時間將到前會安全結束並保存狀態）")
     parser.add_argument("--heartbeat", action="store_true", help="搭配 --once 時亦執行定時心跳與 07:05 通宵總結（GitHub Actions 用）")
     parser.add_argument("--headed", action="store_true", help="搭配 --engine browser 顯示視窗除錯")
     parser.add_argument("--test-notify", "--test-alerts", dest="test_alerts", action="store_true", help="發送測試通知（不會連線官網）")
@@ -1241,12 +1242,16 @@ def main() -> int:
 
     logger.info("=== 港車北上只讀監察啟動 (engine=%s) ===", engine)
     logger.info(
-        "間隔：%ds (±%ds)｜已預約日子：%s｜狀態檔：%s",
+        "間隔：%ds (±%ds)｜已預約日子：%s｜狀態檔：%s｜上限：%s",
         cfg.get("check_interval_seconds", 300),
         cfg.get("jitter_seconds", 45),
         sorted(get_effective_booked_dates(cfg)),
         args.state,
+        f"{args.max_minutes:.1f}m" if args.max_minutes else "無上限",
     )
+
+    run_start_mono = time.monotonic()
+    max_seconds = (args.max_minutes * 60.0) if args.max_minutes and args.max_minutes > 0 else None
 
     while not stop_event.is_set():
         try:
@@ -1295,6 +1300,16 @@ def main() -> int:
             return 0
 
         sleep_sec = compute_sleep_seconds(cfg, int(state.get("consecutive_failures", 0)))
+        if max_seconds is not None:
+            elapsed_total = time.monotonic() - run_start_mono
+            if elapsed_total + sleep_sec >= max_seconds:
+                logger.info(
+                    "已運行 %.1f 分鐘，即將達本輪上限 (%.1f 分鐘)，安全結束並保存狀態供下一輪接力。",
+                    elapsed_total / 60.0,
+                    args.max_minutes,
+                )
+                return 0
+
         next_run = now_hkt() + timedelta(seconds=sleep_sec)
         logger.info("下一次檢查預計於 %s HKT（約 %d 秒後）", next_run.strftime("%H:%M:%S"), sleep_sec)
         stop_event.wait(timeout=sleep_sec)
