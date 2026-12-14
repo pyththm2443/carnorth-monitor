@@ -898,11 +898,11 @@ def format_available_alert(result: CheckResult, is_reminder: bool = False) -> tu
             + (f" {html_lib.escape(other_txt)}" if other_txt else "")
         )
 
-    tip = "先極速衝入 Step 2（即自動鎖位 10 分鐘），入到後先慢慢用鍵盤快捷碼填表＋驗證碼。"
+    tip = "一撳已直達條款頁：剔格仔→繼續→關彈窗→極速揀位衝入 Step 2（即自動鎖位 10 分鐘）！"
     plain_lines.extend(
         [
             "",
-            f"免彈窗直入：{BOOKING_POPUP_URL}",
+            f"極速直達條款頁：{TERMS_URL}",
             f"官方主頁（後備）：{ENTRY_URL}",
             tip,
         ]
@@ -912,7 +912,7 @@ def format_available_alert(result: CheckResult, is_reminder: bool = False) -> tu
             "",
             f"💡 {html_lib.escape(tip)}",
             "",
-            f'⚡ <a href="{BOOKING_POPUP_URL}">極速直入預約頁（免手機彈窗）</a>',
+            f'⚡ <a href="{TERMS_URL}">極速直達條款頁（跳過首頁＋須知）</a>',
             f'🔗 <a href="{ENTRY_URL}">官方主頁入口（後備）</a>',
         ]
     )
@@ -1225,7 +1225,7 @@ def main() -> int:
             "✅ <b>港車北上配額監察測試通知</b>\n\n"
             "Telegram Bot 連線與格式設定正常！（此為測試訊息，非實際放位）\n"
             f"🕒 測試時間：{html_lib.escape(ts)}\n"
-            f'⚡ <a href="{BOOKING_POPUP_URL}">極速直入預約頁（免手機彈窗）</a>\n'
+            f'⚡ <a href="{TERMS_URL}">極速直達條款頁（跳過首頁＋須知）</a>\n'
             f'🔗 <a href="{ENTRY_URL}">官方主頁入口（後備）</a>'
         )
         dispatch_alert(

@@ -56,7 +56,7 @@ def test_priority_alert_formatting():
     assert "先訂 25 號，再另開新無痕分頁訂 24 號" in plain
     assert "1. 優先搶：2026-12-25 06:00 - 11:59" in plain
     assert "2. 優先搶：2026-12-24 18:00 - 23:59" in plain
-    assert 'href="https://qfs1.td.gov.hk/hzmbz/clientLogging.do?method=jumpToTask&target=booking&language=zh"' in html_msg
+    assert 'href="https://qfs1.td.gov.hk/hzmbz/booking/booking.do?method=jumptoMain&language=zh&screenId=SC-727-2-101"' in html_msg
     assert 'href="https://qfs1.td.gov.hk/hzmbz/"' in html_msg
     assert "2026-12-25 06:00 - 11:59" in html_msg
 
