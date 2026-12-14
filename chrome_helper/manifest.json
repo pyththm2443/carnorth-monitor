@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "CarNorth Step-1 Helper (港車北上日曆捷徑)",
+  "version": "1.0.0",
+  "description": "僅用於個人已同意條款後自動跳過條款頁與關閉 Step 1 提醒彈窗，並標示 12/24 與 12/25 日期格。絕不處理驗證碼、個人資料或自動提交預約。",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://qfs1.td.gov.hk/hzmbz/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
