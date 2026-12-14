@@ -1,7 +1,7 @@
 {
   "engine": "http",
-  "check_interval_seconds": 300,
-  "jitter_seconds": 45,
+  "check_interval_seconds": 120,
+  "jitter_seconds": 20,
   "max_backoff_seconds": 1800,
   "http_timeout_seconds": 20,
   "headless": true,
