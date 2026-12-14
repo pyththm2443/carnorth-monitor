@@ -898,11 +898,12 @@ def format_available_alert(result: CheckResult, is_reminder: bool = False) -> tu
             + (f" {html_lib.escape(other_txt)}" if other_txt else "")
         )
 
-    tip = "一撳已直達條款頁：剔格仔→繼續→關彈窗→極速揀位衝入 Step 2（即自動鎖位 10 分鐘）！"
+    tip = "電腦 Chrome 會自動剔條款＋關彈窗＋預選時段；手機請先剔條款衝入 Step 2（即自動鎖位 10 分鐘）！"
     plain_lines.extend(
         [
             "",
-            f"極速直達條款頁：{TERMS_URL}",
+            f"iOS／手機直入：{TERMS_URL}",
+            f"電腦 Chrome（配插件）：{TERMS_URL}",
             f"官方主頁（後備）：{ENTRY_URL}",
             tip,
         ]
@@ -912,7 +913,8 @@ def format_available_alert(result: CheckResult, is_reminder: bool = False) -> tu
             "",
             f"💡 {html_lib.escape(tip)}",
             "",
-            f'⚡ <a href="{TERMS_URL}">極速直達條款頁（跳過首頁＋須知）</a>',
+            f'📱 <a href="{TERMS_URL}">iOS／手機直入（直達條款頁，免彈窗）</a>',
+            f'💻 <a href="{TERMS_URL}">電腦 Chrome 直入（自動剔條款＋關彈窗＋預選）</a>',
             f'🔗 <a href="{ENTRY_URL}">官方主頁入口（後備）</a>',
         ]
     )
@@ -1224,8 +1226,9 @@ def main() -> int:
         html_msg = (
             "✅ <b>港車北上配額監察測試通知</b>\n\n"
             "Telegram Bot 連線與格式設定正常！（此為測試訊息，非實際放位）\n"
-            f"🕒 測試時間：{html_lib.escape(ts)}\n"
-            f'⚡ <a href="{TERMS_URL}">極速直達條款頁（跳過首頁＋須知）</a>\n'
+            f"🕒 測試時間：{html_lib.escape(ts)}\n\n"
+            f'📱 <a href="{TERMS_URL}">iOS／手機直入（直達條款頁，免彈窗）</a>\n'
+            f'💻 <a href="{TERMS_URL}">電腦 Chrome 直入（自動剔條款＋關彈窗＋預選）</a>\n'
             f'🔗 <a href="{ENTRY_URL}">官方主頁入口（後備）</a>'
         )
         dispatch_alert(
