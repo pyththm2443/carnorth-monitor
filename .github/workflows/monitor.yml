@@ -1,10 +1,10 @@
 name: CarNorth 5-Min Quota Monitor
 
 on:
-  schedule:
-    # Run every 5 minutes (note: GitHub Actions cron may have slight queueing delay)
-    - cron: "*/5 * * * *"
   workflow_dispatch:
+  schedule:
+    # Low-frequency fallback only; primary 5-min trigger comes from external cron-job.org workflow_dispatch
+    - cron: "23 */3 * * *"
 
 permissions:
   contents: write
@@ -52,6 +52,7 @@ jobs:
             git add -f state/state.json
             if ! git diff --cached --quiet; then
               git commit -m "chore: update carnorth monitor state [skip ci]"
+              git pull --rebase --autostash origin main || true
               git push
             fi
           fi
